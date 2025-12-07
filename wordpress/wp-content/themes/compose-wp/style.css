@@ -1,0 +1,2765 @@
+/*!
+Theme Name: Chalklands
+Theme URI: https://chalklands.org.uk
+Author: Chalklands Residents Association
+Author URI: https://chalklands.org.uk
+Description: Modern theme for the Chalklands Residents Association website. Features a clean, accessible design with the Chalklands color palette.
+Version: 2.0
+License: GNU General Public License v2 or later
+License URI: http://www.gnu.org/licenses/gpl-2.0.html
+Domain Path: /languages/
+Tags: white, light, two-columns, responsive-layout, custom-background, custom-header, custom-menu, featured-images, full-width-template, accessibility-ready
+Text Domain: chalklands
+*/
+
+/*
+ * Chalklands Design System
+ *
+ * Color Palette:
+ * - Blue: #1976B5 (Primary)
+ * - Navy: #0D3A55 (Headings, Dark accents)
+ * - Sky: #58A9D8 (Highlights, Focus states)
+ * - Mist: #E9F3F9 (Light backgrounds)
+ * - White: #FFFFFF
+ * - Green: #4B6E3B (Environment notices)
+ * - Meadow: #DCEAD0 (Light green backgrounds)
+ * - Bollard: #B4BFC5 (Muted text, borders)
+ * - Asphalt: #3B3F42 (Body text)
+ *
+ * Typography:
+ * - Sans: Inter
+ * - Serif: Merriweather
+ */
+
+/*--------------------------------------------------------------
+CSS Custom Properties (Design Tokens)
+--------------------------------------------------------------*/
+:root {
+  /* Colors */
+  --chalklands-blue: #1976B5;
+  --chalklands-navy: #0D3A55;
+  --chalklands-sky: #58A9D8;
+  --chalklands-mist: #E9F3F9;
+  --chalklands-white: #FFFFFF;
+  --chalklands-green: #4B6E3B;
+  --chalklands-meadow: #DCEAD0;
+  --chalklands-bollard: #B4BFC5;
+  --chalklands-asphalt: #3B3F42;
+
+  /* Typography */
+  --font-sans: 'Inter', system-ui, -apple-system, sans-serif;
+  --font-serif: 'Merriweather', Georgia, serif;
+
+  /* Spacing */
+  --space-xs: 0.25rem;
+  --space-sm: 0.5rem;
+  --space-md: 1rem;
+  --space-lg: 1.5rem;
+  --space-xl: 2rem;
+  --space-2xl: 3rem;
+  --space-3xl: 4rem;
+
+  /* Border Radius */
+  --radius-soft: 6px;
+  --radius-button: 4px;
+
+  /* Shadows */
+  --shadow-subtle: 0 1px 4px rgba(0, 0, 0, 0.08);
+  --shadow-card: 0 2px 8px rgba(0, 0, 0, 0.12);
+  --shadow-elevated: 0 4px 16px rgba(0, 0, 0, 0.15);
+}
+
+/*--------------------------------------------------------------
+Base Styles - Accessibility Optimized
+--------------------------------------------------------------*/
+/* Override Bootstrap's 10px html font-size to ensure rem units work correctly */
+html {
+  font-size: 18px !important; /* Base size for accessibility - all rem values calculated from this */
+}
+
+*, *::before, *::after {
+  box-sizing: border-box;
+}
+
+body {
+  color: var(--chalklands-asphalt);
+  background: var(--chalklands-white);
+  font-family: var(--font-sans);
+  font-size: 1rem; /* 18px from html */
+  font-weight: 400;
+  line-height: 1.7; /* Increased line height for readability */
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+a {
+  color: var(--chalklands-blue);
+  text-decoration: none; /* Clean modern look - underlines removed */
+  transition: color 0.2s ease;
+}
+
+a:hover, a:focus {
+  color: var(--chalklands-navy);
+  text-decoration: underline; /* Underline on hover for clarity */
+}
+
+p {
+  font-size: 1.125rem; /* 18px - larger for readability */
+  line-height: 1.8; /* Extra line height for low vision */
+  margin-bottom: var(--space-lg);
+}
+
+blockquote {
+  margin: var(--space-xl) 0;
+  padding: var(--space-lg) var(--space-xl);
+  border-left: 4px solid var(--chalklands-blue);
+  background: var(--chalklands-mist);
+  font-style: italic;
+  color: var(--chalklands-navy);
+  font-size: 1.125rem;
+}
+
+.content-bg {
+  background: var(--chalklands-white);
+  padding-top: var(--space-lg);
+}
+
+.home .content-bg,
+.page-template-compose-home-carousel .content-bg {
+  padding-top: 0;
+}
+
+/*--------------------------------------------------------------
+Typography - Accessibility Optimized
+--------------------------------------------------------------*/
+body strong {
+  font-weight: 700; /* Bolder for better visibility */
+}
+
+h1, h2, h3, h4, h5, h6 {
+  font-family: var(--font-serif);
+  color: var(--chalklands-navy);
+  font-weight: 700;
+  line-height: 1.3;
+  margin-top: 0;
+  margin-bottom: var(--space-md);
+}
+
+h1 {
+  font-size: 2.75rem; /* Increased */
+}
+
+h2 {
+  font-size: 2.25rem; /* Increased */
+  color: var(--chalklands-blue);
+}
+
+h3 {
+  font-family: var(--font-sans);
+  font-size: 1.75rem; /* Increased */
+  font-weight: 600;
+}
+
+h4 {
+  font-family: var(--font-sans);
+  font-size: 1.5rem; /* Increased */
+  font-weight: 600;
+}
+
+h5, h6 {
+  font-family: var(--font-sans);
+  font-size: 1.25rem; /* Increased */
+  font-weight: 600;
+}
+
+
+/*--------------------------------------------------------------
+Buttons - Chalklands Design System
+--------------------------------------------------------------*/
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: var(--space-sm) var(--space-lg);
+  border-radius: var(--radius-button);
+  font-family: var(--font-sans);
+  font-size: 0.875rem;
+  font-weight: 500;
+  text-decoration: none;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  border: 1px solid transparent;
+}
+
+.btn:focus-visible {
+  outline: none;
+  box-shadow: 0 0 0 2px var(--chalklands-white), 0 0 0 4px var(--chalklands-sky);
+}
+
+/* Primary Button */
+.btn-primary,
+.btn-default {
+  background-color: var(--chalklands-blue);
+  color: var(--chalklands-white);
+  border-color: var(--chalklands-blue);
+}
+
+.btn-primary:hover,
+.btn-primary:focus,
+.btn-default:hover,
+.btn-default:focus {
+  background-color: var(--chalklands-navy);
+  border-color: var(--chalklands-navy);
+  color: var(--chalklands-white);
+  text-decoration: none;
+}
+
+/* Secondary Button */
+.btn-secondary {
+  background-color: var(--chalklands-mist);
+  color: var(--chalklands-blue);
+  border-color: var(--chalklands-blue);
+}
+
+.btn-secondary:hover,
+.btn-secondary:focus {
+  background-color: rgba(88, 169, 216, 0.1);
+  color: var(--chalklands-navy);
+}
+
+/* Success Button (Green) */
+.btn-success {
+  background-color: var(--chalklands-green);
+  color: var(--chalklands-white);
+  border-color: var(--chalklands-green);
+}
+
+.btn-success:hover,
+.btn-success:focus {
+  background-color: #3d5a30;
+  border-color: #3d5a30;
+  color: var(--chalklands-white);
+}
+
+.btn-lg {
+  padding: var(--space-md) var(--space-xl);
+  font-size: 1rem;
+}
+
+/*--------------------------------------------------------------
+Bootstrap Components - Modernized
+--------------------------------------------------------------*/
+.thumbnail, .img-thumbnail {
+  border-radius: var(--radius-soft);
+  border-color: var(--chalklands-mist);
+}
+
+.alert {
+  border-radius: var(--radius-soft);
+  border: none;
+  padding: var(--space-md) var(--space-lg);
+}
+
+.alert-info {
+  background-color: var(--chalklands-mist);
+  color: var(--chalklands-navy);
+}
+
+.alert-success {
+  background-color: var(--chalklands-meadow);
+  color: var(--chalklands-green);
+}
+
+.alert-warning {
+  background-color: #FFF3CD;
+  color: #856404;
+}
+
+.alert-danger {
+  background-color: #F8D7DA;
+  color: #721C24;
+}
+
+.progress {
+  border-radius: var(--radius-soft);
+  background-color: var(--chalklands-mist);
+}
+
+.progress-bar {
+  background-color: var(--chalklands-blue);
+}
+
+.list-group-item {
+  border-color: var(--chalklands-mist);
+  padding: var(--space-md) var(--space-lg);
+}
+
+.list-group-item:first-child {
+  border-top-left-radius: var(--radius-soft);
+  border-top-right-radius: var(--radius-soft);
+}
+
+.list-group-item:last-child {
+  margin-bottom: 0;
+  border-bottom-right-radius: var(--radius-soft);
+  border-bottom-left-radius: var(--radius-soft);
+}
+
+.panel {
+  border-radius: var(--radius-soft);
+  border-color: var(--chalklands-mist);
+  box-shadow: var(--shadow-subtle);
+}
+
+.panel-heading {
+  border-top-left-radius: var(--radius-soft);
+  border-top-right-radius: var(--radius-soft);
+  background-color: var(--chalklands-mist);
+  border-color: var(--chalklands-mist);
+}
+
+.panel-primary .panel-heading {
+  background-color: var(--chalklands-blue);
+  border-color: var(--chalklands-blue);
+}
+
+.well {
+  border-radius: var(--radius-soft);
+  background-color: var(--chalklands-mist);
+  border: none;
+  box-shadow: var(--shadow-subtle);
+}
+
+/*--------------------------------------------------------------
+Bootstrap JavaScript Components
+--------------------------------------------------------------*/
+.modal-dialog {
+  margin-top: 10%;
+}
+
+.modal-content {
+  border-radius: var(--radius-soft);
+  border: none;
+  box-shadow: var(--shadow-elevated);
+}
+
+.modal-header {
+  border-bottom-color: var(--chalklands-mist);
+}
+
+.modal-footer {
+  border-top-color: var(--chalklands-mist);
+}
+
+.modal-body {
+  padding: var(--space-xl);
+}
+
+.tab-pane {
+  padding: var(--space-lg) 0 0;
+}
+
+.carousel {
+  margin: 0 0 var(--space-lg);
+}
+
+/*--------------------------------------------------------------
+Containers
+--------------------------------------------------------------*/
+.compose-gallery {
+  padding-top: var(--space-3xl);
+}
+
+.compose-404 {
+  padding-top: var(--space-3xl);
+}
+
+.compose-coming-soon {
+  padding-top: var(--space-3xl);
+}
+
+/*--------------------------------------------------------------
+Header - Chalklands Integrated Masthead (Logo + Nav same row)
+--------------------------------------------------------------*/
+.site-header {
+  background: linear-gradient(135deg, var(--chalklands-navy) 0%, var(--chalklands-blue) 50%, var(--chalklands-sky) 100%) !important;
+  border-bottom: none !important;
+  padding: 0 !important;
+  margin-bottom: 1.5rem !important;
+  box-shadow: var(--shadow-card);
+}
+
+/* Integrated header row with logo left, nav right */
+.header-row-integrated {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  padding: var(--space-sm) 0;
+}
+
+/* Logo area */
+.compose-logo {
+  padding: var(--space-xs) 0;
+  display: flex;
+  align-items: center;
+}
+
+.compose-logo h1 {
+  font-weight: 700;
+  margin: 0;
+}
+
+/* Make logo white on gradient background */
+.compose-logo img {
+  max-height: 80px;
+  width: auto;
+  filter: brightness(0) invert(1);
+}
+
+.compose-logo-title {
+  font-family: var(--font-serif);
+  font-size: 1.5rem;
+  font-weight: 700;
+  line-height: 1.3;
+  margin: 0;
+  color: var(--chalklands-white);
+}
+
+/* Navigation wrapper in header */
+.header-nav-wrapper {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+}
+
+.header-nav-wrapper .navbar {
+  margin: 0 !important;
+  background: transparent !important;
+  border: none !important;
+  min-height: auto;
+}
+
+.header-nav-wrapper .navbar-nav {
+  margin: 0;
+  display: flex !important;
+  flex-wrap: nowrap;
+  align-items: center;
+  float: none !important;
+}
+
+.header-nav-wrapper .navbar-nav > li {
+  float: none !important;
+}
+
+.header-nav-wrapper .navbar-nav > li > a {
+  padding: var(--space-xs) var(--space-md);
+  white-space: nowrap;
+}
+
+.compose-logo-title a {
+  color: var(--chalklands-white);
+  text-decoration: none;
+}
+
+.compose-logo-title a:hover {
+  color: var(--chalklands-mist);
+  text-decoration: none;
+}
+
+.compose-logo-description {
+  font-family: var(--font-sans);
+  font-style: normal;
+  font-size: 1rem;
+  color: rgba(255, 255, 255, 0.85);
+  margin: var(--space-xs) 0 0;
+}
+
+.compose-social {
+  text-align: right;
+  padding: var(--space-lg) 0;
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+}
+
+.compose-social .fa {
+  margin-left: var(--space-sm);
+  font-size: 1.25rem;
+}
+
+.compose-social a {
+  color: rgba(255, 255, 255, 0.85);
+  transition: color 0.2s ease;
+}
+
+.compose-social a:hover {
+  color: var(--chalklands-white);
+}
+
+/*--------------------------------------------------------------
+Navigation - Inline with Logo
+--------------------------------------------------------------*/
+.navbar {
+  border: 0 !important;
+  border-radius: 0 !important;
+  margin: 0 !important;
+  min-height: auto;
+  background: transparent !important;
+  box-shadow: none;
+}
+
+.navbar-inline {
+  background: transparent !important;
+}
+
+.navbar-collapse {
+  padding: 0;
+  min-height: auto;
+}
+
+.nav-menu > li {
+  margin-right: 0;
+}
+
+.nav > li > a {
+  padding: var(--space-sm) var(--space-md);
+  font-family: var(--font-sans);
+  font-weight: 500;
+  font-size: 1rem;
+}
+
+.navbar .navbar-nav > li > a {
+  color: rgba(255, 255, 255, 0.9);
+  border-radius: var(--radius-soft);
+}
+
+.navbar .navbar-nav > li > a:hover,
+.navbar .navbar-nav > li > a:focus {
+  background: rgba(255, 255, 255, 0.15);
+  color: var(--chalklands-white);
+}
+
+.nav > li.active > a,
+.navbar .nav .active > a,
+.navbar .nav .active > a:hover,
+.navbar .nav .active > a:focus {
+  font-weight: 600;
+  background-color: var(--chalklands-blue);
+  color: var(--chalklands-white);
+}
+
+.navbar .nav li.dropdown:hover > .dropdown-toggle .caret {
+  border-top-color: var(--chalklands-white);
+}
+
+/* Dropdown */
+.dropdown-menu {
+  border: none;
+  border-radius: var(--radius-soft);
+  box-shadow: var(--shadow-card);
+  background-color: var(--chalklands-white);
+  padding: var(--space-sm) 0;
+}
+
+.dropdown-menu > li > a {
+  padding: var(--space-sm) var(--space-lg);
+  color: var(--chalklands-asphalt);
+  font-weight: 400;
+}
+
+.dropdown-menu > li > a:hover,
+.dropdown-menu > li > a:focus {
+  background-color: var(--chalklands-mist);
+  color: var(--chalklands-navy);
+}
+
+.compose-home-v2 .nav > li > a:hover {
+  background: none;
+}
+
+.nav .fa {
+  padding-right: var(--space-sm);
+}
+
+.navbar li.active a {
+  font-weight: 600;
+}
+
+.navbar li.active li a {
+  font-weight: 400;
+}
+
+/* Bootstrap Nav Walker */
+.dropdown-submenu {
+  position: relative;
+}
+
+.dropdown-submenu > .dropdown-menu {
+  top: 0;
+  left: 100%;
+  border-radius: var(--radius-soft);
+}
+
+.dropdown-submenu:active > .dropdown-menu {
+  display: block;
+}
+
+.dropdown-submenu > a:after {
+  display: block;
+  content: " ";
+  float: right;
+  width: 0;
+  height: 0;
+  border-color: transparent;
+  border-style: solid;
+  border-width: 5px 0 5px 5px;
+  border-left-color: var(--chalklands-bollard);
+  margin-top: 5px;
+  margin-right: -10px;
+}
+
+.dropdown-submenu:active > a:after {
+  border-left-color: var(--chalklands-blue);
+}
+
+.dropdown-submenu.pull-left {
+  float: none;
+}
+
+.dropdown-submenu.pull-left > .dropdown-menu {
+  left: -100%;
+  margin-left: 10px;
+  border-radius: var(--radius-soft);
+}
+
+/* Primary Navigation */
+.primary-navigation {
+  box-sizing: border-box;
+  position: relative;
+}
+
+.site-navigation li .current_page_item > a,
+.site-navigation li .current_page_ancestor > a,
+.site-navigation li .current-menu-item > a,
+.site-navigation li .current-menu-ancestor > a {
+  color: var(--chalklands-white);
+  background-color: var(--chalklands-blue);
+}
+
+.primary-navigation:after {
+  content: "";
+  display: table;
+}
+
+.primary-navigation.toggled-on {
+  padding: var(--space-lg) 0;
+}
+
+.primary-navigation .nav-menu {
+  display: none;
+}
+
+.primary-navigation.toggled-on .nav-menu {
+  display: block;
+}
+
+.primary-navigation.toggled-on li {
+  font-size: 0.9375rem;
+}
+
+.primary-navigation a {
+  display: block;
+  padding: var(--space-sm) 0;
+}
+
+.menu-toggle:before {
+  -webkit-font-smoothing: antialiased;
+  display: inline-block;
+  font: normal 16px/1 FontAwesome;
+  text-decoration: inherit;
+  vertical-align: text-bottom;
+}
+
+.menu-toggle {
+  background-color: var(--chalklands-navy);
+  border-radius: var(--radius-button);
+  cursor: pointer;
+  margin: 0;
+  overflow: hidden;
+  padding: 0;
+  position: relative;
+  top: 0;
+  right: 0;
+  text-align: center;
+  width: inherit;
+  border: 0;
+}
+
+.menu-toggle span {
+  display: none;
+}
+
+.menu-toggle button {
+  border: 0;
+}
+
+.menu-toggle:before {
+  color: var(--chalklands-white);
+  content: "\f0c9";
+  padding: var(--space-md);
+}
+
+.menu-toggle:active,
+.menu-toggle:focus,
+.menu-toggle:hover {
+  background-color: var(--chalklands-blue);
+}
+
+.menu-toggle:focus {
+  outline: 2px solid var(--chalklands-sky);
+  outline-offset: 2px;
+}
+
+/*--------------------------------------------------------------
+Breadcrumbs - Chalklands Design
+--------------------------------------------------------------*/
+.compose-breadcrumbs {
+  padding: var(--space-md) 0;
+  text-align: right;
+}
+
+.compose-breadcrumbs ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.compose-breadcrumbs li {
+  display: inline-block;
+  font-size: 0.75rem;
+  font-weight: 500;
+  padding: 0 0 0 var(--space-sm);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--chalklands-bollard);
+}
+
+.compose-breadcrumbs li a {
+  color: var(--chalklands-blue);
+  margin-right: var(--space-sm);
+}
+
+.compose-breadcrumbs li a:hover {
+  color: var(--chalklands-navy);
+}
+
+.compose-breadcrumbs li.separator {
+  padding-left: 0;
+}
+
+.compose-breadcrumbs .title-hover {
+  cursor: help;
+}
+
+/*--------------------------------------------------------------
+Hero / Static Image - Chalklands Design
+--------------------------------------------------------------*/
+.compose-static-image {
+  min-height: inherit;
+  height: 400px;
+  background-repeat: no-repeat;
+  background-position: center;
+  background-size: cover;
+  position: relative;
+}
+
+.compose-static-image:after {
+  content: "";
+  background: linear-gradient(to bottom, rgba(13, 58, 85, 0.3), rgba(13, 58, 85, 0.6));
+  top: 0;
+  left: 0;
+  bottom: 0;
+  right: 0;
+  position: absolute;
+  z-index: 1;
+}
+
+.compose-caption {
+  position: absolute;
+  right: 10%;
+  bottom: var(--space-2xl);
+  left: 10%;
+  z-index: 10;
+  padding: var(--space-xl);
+  text-align: center;
+}
+
+.compose-caption h2 {
+  color: var(--chalklands-white);
+  font-family: var(--font-serif);
+  font-size: 2.5rem;
+  font-weight: 700;
+  margin: 0 0 var(--space-md);
+  text-transform: none;
+  text-shadow: 0 2px 4px rgba(0, 0, 0, 0.3);
+}
+
+.compose-caption p {
+  color: var(--chalklands-white);
+  font-size: 1.125rem;
+  font-weight: 400;
+  line-height: 1.6;
+  margin: 0 0 var(--space-lg);
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.3);
+}
+
+/*--------------------------------------------------------------
+Carousel - Chalklands Design
+--------------------------------------------------------------*/
+.carousel {
+  margin-bottom: 0;
+}
+
+.compose-carousel-image {
+  padding: 0;
+  position: relative;
+}
+
+.compose-carousel-image .item img {
+  margin: auto;
+}
+
+.carousel .compose-caption h2 a {
+  color: var(--chalklands-white);
+}
+
+.carousel .compose-caption p {
+  margin: var(--space-md) 0 0;
+}
+
+.carousel-control.left,
+.carousel-control.right {
+  background: none;
+  opacity: 0.8;
+}
+
+.carousel-control:hover {
+  opacity: 1;
+}
+
+.carousel-control .fa-chevron-left,
+.carousel-control .fa-chevron-right {
+  position: absolute;
+  top: 45%;
+  z-index: 5;
+  display: inline-block;
+  font-size: 1.5rem;
+}
+
+/*--------------------------------------------------------------
+Gallery - Chalklands Design
+--------------------------------------------------------------*/
+.compose-gallery-content {
+  padding: var(--space-2xl) 0 var(--space-3xl);
+}
+
+.compose-gallery-content-headline {
+  padding-left: 0;
+}
+
+.compose-gallery-content-headline h3 {
+  font-weight: 600;
+  margin: 0;
+}
+
+.compose-gallery-content-text {
+  padding-right: 0;
+}
+
+.compose-gallery-preview {
+  border-top: 1px solid var(--chalklands-mist);
+  padding: var(--space-3xl) 0 0;
+}
+
+.compose-gallery-preview h3 {
+  margin-top: 0;
+}
+
+.compose-gallery-preview .thumbnail {
+  margin: 0;
+}
+
+.compose-gallery-preview [class*="col-"] {
+  padding-top: var(--space-2xl);
+}
+
+/*--------------------------------------------------------------
+Call to Action - Chalklands Design
+--------------------------------------------------------------*/
+.compose-action {
+  border-bottom: 1px solid var(--chalklands-mist);
+  padding: var(--space-3xl) 0;
+  background-color: var(--chalklands-mist);
+}
+
+.compose-action h3 {
+  margin-top: 0;
+  font-weight: 600;
+  color: var(--chalklands-navy);
+}
+
+.compose-action [class*="col-"] {
+  padding-left: 0;
+}
+
+.compose-action-button {
+  padding: 0;
+  text-align: right;
+}
+
+.compose-action-button p {
+  margin: 0;
+}
+
+/*--------------------------------------------------------------
+Boxes / Cards - Chalklands Design
+--------------------------------------------------------------*/
+.compose-boxes {
+  border-bottom: 1px solid var(--chalklands-mist);
+  padding: var(--space-3xl) 0;
+}
+
+.compose-boxes [class*="col-"]:first-child,
+.compose-boxes-v2 [class*="col-"]:first-child {
+  padding-left: 0;
+}
+
+.compose-boxes [class*="col-"]:last-child,
+.compose-boxes-v2 [class*="col-"]:first-child {
+  padding-right: 0;
+}
+
+.compose-box {
+  background: var(--chalklands-white);
+  border-radius: var(--radius-soft);
+  padding: var(--space-xl);
+  box-shadow: var(--shadow-card);
+  transition: box-shadow 0.2s ease, transform 0.2s ease;
+}
+
+.compose-box:hover {
+  box-shadow: var(--shadow-elevated);
+  transform: translateY(-2px);
+}
+
+.compose-box img {
+  display: block;
+  margin: auto;
+  border-radius: var(--radius-soft);
+}
+
+.compose-box .fa {
+  color: var(--chalklands-blue);
+  display: table-cell;
+  font-size: 2rem;
+  padding-top: 2px;
+}
+.compose-box .caption {
+  display: table-cell;
+  vertical-align: top;
+  padding-left: var(--space-lg);
+}
+
+.compose-box .btn {
+  padding-left: 0;
+  padding-top: 0;
+}
+
+.compose-box h3,
+.compose-box h4 {
+  font-size: 1.25rem;
+  font-weight: 600;
+  margin-top: 0;
+  color: var(--chalklands-navy);
+}
+
+/*--------------------------------------------------------------
+Notice Cards - Chalklands Design System
+--------------------------------------------------------------*/
+.notice-card {
+  border-radius: var(--radius-soft);
+  box-shadow: var(--shadow-card);
+  border: 1px solid var(--chalklands-mist);
+  background: var(--chalklands-white);
+  overflow: hidden;
+  margin-bottom: var(--space-lg);
+}
+
+.notice-card-header {
+  padding: var(--space-sm) var(--space-md);
+  font-size: 0.875rem;
+  font-weight: 500;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-sm);
+}
+
+.notice-card-header.road {
+  background-color: var(--chalklands-asphalt);
+  color: var(--chalklands-white);
+}
+
+.notice-card-header.parking {
+  background-color: var(--chalklands-blue);
+  color: var(--chalklands-white);
+}
+
+.notice-card-header.environment {
+  background-color: var(--chalklands-green);
+  color: var(--chalklands-white);
+}
+
+.notice-card-header time {
+  opacity: 0.8;
+  font-size: 0.75rem;
+}
+
+.notice-card-body {
+  padding: var(--space-md);
+  font-size: 0.875rem;
+  color: var(--chalklands-asphalt);
+  line-height: 1.6;
+}
+
+/*--------------------------------------------------------------
+Preview Section - Chalklands Design
+--------------------------------------------------------------*/
+.compose-preview {
+  border-bottom: 1px solid var(--chalklands-mist);
+  padding: var(--space-3xl) 0;
+}
+
+.compose-preview h3 {
+  font-weight: 600;
+  margin-top: 0;
+}
+
+.compose-preview li {
+  color: var(--chalklands-asphalt);
+  padding: var(--space-xs) 0;
+}
+
+.compose-preview .fa-li {
+  color: var(--chalklands-blue);
+  padding-top: 3px;
+}
+
+.compose-preview .fa-ul {
+  margin-bottom: 0;
+}
+
+.compose-preview .compose-preview-image {
+  padding: 0 var(--space-2xl) 0 0;
+}
+
+.compose-preview .compose-preview-image img {
+  width: 100%;
+  height: auto;
+  border-radius: var(--radius-soft);
+}
+
+.compose-preview .compose-preview-text {
+  display: table-cell;
+  float: none;
+  padding: 0;
+}
+
+.compose-preview .compose-preview-text ul {
+  margin-top: var(--space-md);
+  padding-left: var(--space-lg);
+}
+
+/*--------------------------------------------------------------
+Contact Map - Chalklands Design
+--------------------------------------------------------------*/
+.compose-contact-map {
+  height: 400px;
+  padding-left: 0;
+  padding-right: 0;
+  border-radius: var(--radius-soft);
+  overflow: hidden;
+}
+
+/*--------------------------------------------------------------
+Content Area - Chalklands Design
+--------------------------------------------------------------*/
+#content {
+  padding-bottom: var(--space-3xl);
+}
+
+h1.page-title,
+h1.entry-title,
+h2.page-title,
+h2.entry-title {
+  margin-top: 0;
+  font-weight: 700;
+  color: var(--chalklands-navy);
+}
+
+.compose-content [class*="col-"] {
+  /* Maintain Bootstrap grid */
+}
+
+.content-change-layout {
+  float: right;
+  padding-left: var(--space-lg);
+  padding-right: 0;
+}
+
+/* Forms */
+.compose-content .control-group {
+  padding: 0 0 var(--space-lg);
+}
+
+/* Profile */
+.compose-profile {
+  border: 1px solid var(--chalklands-mist);
+  border-radius: var(--radius-soft);
+  padding: var(--space-md);
+}
+
+.compose-profile img {
+  border-right: 1px solid var(--chalklands-mist);
+  padding: 0 var(--space-md);
+  margin-right: var(--space-lg);
+}
+
+.compose-profile .fa {
+  color: var(--chalklands-blue);
+  display: inline-block;
+  padding-right: var(--space-md);
+  position: relative;
+  top: 5px;
+}
+
+/* Team */
+.compose-team {
+  padding: 0 0 var(--space-lg);
+}
+
+.compose-team-list {
+  padding-top: var(--space-lg);
+  text-align: center;
+}
+
+.compose-team-list img {
+  display: block;
+  margin: auto;
+  padding-bottom: var(--space-lg);
+  border-radius: 50%;
+}
+
+.compose-team-list h4 {
+  font-weight: 600;
+  margin-bottom: 0;
+}
+
+.compose-team-list p {
+  font-style: italic;
+  color: var(--chalklands-bollard);
+}
+
+.compose-team-list ul {
+  list-style: none;
+  padding: 0;
+}
+
+.compose-team-list li {
+  display: inline-block;
+  padding: 0 var(--space-xs);
+}
+
+/* Product Intro */
+.compose-product-intro {
+  padding: 0 0 var(--space-lg);
+}
+
+.compose-product-intro-image {
+  padding-left: 0;
+}
+
+/* Full Width */
+.compose-content-full {
+  padding: 0;
+}
+
+/* Portfolio */
+.compose-portfolio ul {
+  list-style: none;
+  padding: 0;
+}
+
+.compose-portfolio ul li {
+  padding: 0 5px 5px 0;
+}
+
+.compose-portfolio .thumbnail {
+  border: 0;
+  border-radius: var(--radius-soft);
+  margin: 0;
+  padding: 0;
+  position: relative;
+  overflow: hidden;
+}
+
+.compose-portfolio .caption h4 {
+  font-size: 1.5rem;
+  font-weight: 600;
+}
+
+.compose-portfolio .caption {
+  position: absolute;
+  padding: 15% 0 0;
+  top: -100%;
+  right: 0;
+  background: rgba(13, 58, 85, 0.85);
+  width: 100%;
+  height: 100%;
+  text-align: center;
+  color: var(--chalklands-white) !important;
+  z-index: 2;
+  transition: all 0.3s ease-in-out;
+}
+
+.compose-portfolio .thumbnail:hover .caption {
+  top: 0%;
+}
+
+.compose-portfolio .modal span.btn {
+  border: 0;
+  border-radius: var(--radius-button);
+  display: block;
+  margin: 1px 0 0;
+  padding: var(--space-md);
+  width: auto;
+}
+
+/* Services */
+.compose-services .compose-services-feature {
+  border-bottom: 1px solid var(--chalklands-mist);
+  padding: 0 0 var(--space-3xl);
+}
+
+.compose-services .compose-services-feature-media {
+  padding-left: 0;
+}
+
+.compose-services .compose-services-feature-content {
+  padding: 0 var(--space-lg);
+}
+
+.compose-services .compose-boxes {
+  padding-bottom: var(--space-md);
+}
+
+.compose-services .compose-boxes h3 {
+  margin-top: 0;
+}
+
+.compose-services .compose-boxes [class*="col-"]:first-child {
+  padding-left: var(--space-lg);
+}
+
+.compose-services .compose-boxes [class*="col-"]:last-child {
+  padding-right: var(--space-lg);
+}
+
+.compose-boxes ul {
+  list-style: none;
+  margin: 0;
+  padding: var(--space-2xl) 0 0;
+}
+
+.compose-boxes ul li {
+  padding-bottom: var(--space-2xl);
+}
+
+.compose-services .compose-box {
+  padding: 0 var(--space-lg) var(--space-lg);
+}
+
+.compose-services-action {
+  border-bottom: 1px solid var(--chalklands-mist);
+  padding: var(--space-3xl);
+  background-color: var(--chalklands-mist);
+}
+
+.compose-services-action h3 {
+  margin: 0 0 var(--space-3xl);
+  text-align: center;
+}
+
+.compose-services-action-media {
+  padding-bottom: var(--space-3xl);
+}
+
+.compose-services-action-content p {
+  margin: 0 auto var(--space-md);
+  text-align: center;
+  max-width: 600px;
+}
+
+/* Blog Posts */
+.compose-blog-post {
+  padding: 0;
+}
+
+/* Remove the blue line separator from blog cards */
+.compose-blog-post:after {
+  display: none !important;
+}
+
+.page .compose-blog-post:after {
+  display: none;
+}
+
+.home .format-status:after,
+.home .format-aside:after {
+  display: none !important;
+}
+
+.compose-blog-post h1,
+.compose-blog-post h2 {
+  border-bottom: 1px solid var(--chalklands-mist);
+  margin-bottom: var(--space-lg);
+  padding: 0 0 var(--space-sm);
+}
+
+.compose-blog-post .compose-blog-image img {
+  margin-bottom: var(--space-md);
+  border-radius: var(--radius-soft);
+}
+
+.compose-blog-post ul.compose-blog-meta {
+  clear: both;
+  list-style: none;
+  margin: var(--space-lg) 0 var(--space-md);
+  padding: 0;
+}
+
+.compose-content-full ul.compose-blog-meta {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.compose-blog-post .compose-blog-image li,
+.compose-blog-post ul.compose-blog-meta li,
+.compose-content-full ul.compose-blog-meta li {
+  display: inline;
+  padding-right: var(--space-lg);
+  font-size: 1rem; /* Larger for accessibility */
+  color: var(--chalklands-bollard);
+}
+
+.compose-blog-post .fa {
+  color: var(--chalklands-blue);
+  padding-right: var(--space-xs);
+}
+
+.compose-blog-post .compose-blog-text {
+  padding-right: 0;
+}
+
+.compose-blog-post .compose-blog-image {
+  padding-right: 0;
+}
+
+/* Archive + Search */
+.archive ul.compose-blog-meta,
+.search ul.compose-blog-meta {
+  margin: var(--space-lg) 0 var(--space-md);
+}
+
+.archive h2.page-title,
+.search h2.page-title {
+  margin-bottom: var(--space-lg);
+}
+
+/* Testimonial */
+.carousel-testimonial {
+  margin-bottom: var(--space-lg);
+  padding: 0;
+}
+
+.carousel-testimonial .item {
+  padding: 0 var(--space-3xl);
+}
+
+.carousel-testimonial .item .fa {
+  color: var(--chalklands-mist);
+  display: inline-block;
+  padding-right: var(--space-md);
+  position: relative;
+  top: 5px;
+}
+
+.carousel-testimonial .carousel-control {
+  background: none;
+  width: auto;
+}
+
+/* Coming Soon */
+.compose-coming-soon {
+  text-align: center;
+}
+
+.compose-coming-soon h1,
+.compose-coming-soon h2,
+.compose-coming-soon h3 {
+  text-align: center;
+  margin-top: 0;
+}
+
+.compose-coming-soon [class*="col-"] {
+  border-bottom: 1px solid var(--chalklands-mist);
+  padding: var(--space-3xl) 0;
+}
+
+.compose-coming-soon #contactForm {
+  border-bottom: none;
+  padding: var(--space-lg) 0 0;
+  text-align: center;
+}
+
+/* Big Intro / Hero Section */
+.compose-big-intro {
+  border-bottom: 1px solid var(--chalklands-mist);
+  padding: var(--space-3xl) 0;
+  text-align: center;
+  background-color: var(--chalklands-mist);
+}
+
+.compose-big-intro h2 {
+  color: var(--chalklands-navy);
+  font-family: var(--font-serif);
+  font-size: 2.25rem;
+  font-weight: 700;
+  margin: 0 0 var(--space-lg);
+  text-transform: none;
+}
+
+.compose-big-intro p {
+  font-size: 1.125rem;
+  font-style: normal;
+  line-height: 1.6;
+  margin: 0 auto var(--space-md);
+  max-width: 600px;
+  color: var(--chalklands-asphalt);
+}
+
+.compose-big-intro .btn {
+  margin-top: var(--space-md);
+}
+
+/* Post Formats */
+.single .compose-blog-image {
+  padding-right: 0;
+}
+
+.home .format-aside {
+  border-left: 3px solid var(--chalklands-blue);
+  margin: var(--space-lg) 0 var(--space-2xl);
+  padding: 0 var(--space-lg);
+  background-color: var(--chalklands-mist);
+}
+
+.home .format-status {
+  border-left: 3px solid var(--chalklands-green);
+  margin: var(--space-lg) 0 var(--space-2xl);
+  padding: 0 var(--space-lg);
+}
+
+/* Attachments */
+.type-attachment .entry-meta {
+  padding: 0 0 var(--space-md);
+}
+
+.type-attachment .attachment {
+  padding: 0 0 var(--space-md);
+}
+
+.type-attachment .parent-post-link {
+  float: right;
+}
+
+.type-attachment .entry-caption {
+  font-style: italic;
+  color: var(--chalklands-bollard);
+}
+
+.post .col-xs-12 ul {
+  margin-bottom: 0;
+}
+
+.post .col-sm-6 ul {
+  margin-bottom: var(--space-lg);
+}
+
+/* Page */
+.type-page .compose-blog-image {
+  padding-right: 0;
+}
+
+/* Lists */
+.compose-content ul,
+.compose-content ol {
+  margin-bottom: var(--space-lg);
+}
+
+.compose-content ol ul,
+.compose-content ol ol,
+.compose-content ul ol,
+.compose-content ul ul {
+  margin: var(--space-md) 0;
+}
+
+/* Sticky Posts */
+.compose-content .sticky {
+  background: var(--chalklands-mist);
+  border-left: 4px solid var(--chalklands-blue);
+  margin: 0 0 var(--space-3xl);
+  padding: var(--space-lg);
+  border-radius: var(--radius-soft);
+}
+
+.compose-content .sticky:after {
+  margin-bottom: var(--space-lg);
+}
+
+.compose-content .sticky h2 {
+  font-weight: 600;
+}
+
+/* Tables */
+.compose-content table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-bottom: var(--space-lg);
+}
+
+.compose-content table th {
+  background: var(--chalklands-mist);
+  border-bottom: 2px solid var(--chalklands-blue);
+  padding: var(--space-md);
+  text-align: left;
+  font-weight: 600;
+  color: var(--chalklands-navy);
+}
+
+.compose-content table td {
+  border-bottom: 1px solid var(--chalklands-mist);
+  padding: var(--space-md);
+}
+
+.compose-content table tr:hover {
+  background: var(--chalklands-mist);
+}
+
+/*--------------------------------------------------------------
+Sidebar - Chalklands Design (Accessibility Optimized)
+--------------------------------------------------------------*/
+.compose-aside {
+  font-size: 1.0625rem; /* 17px - larger for accessibility */
+}
+
+.compose-aside h3 {
+  font-size: 1.5rem; /* Larger sidebar headings */
+  font-weight: 700;
+  color: var(--chalklands-navy);
+  margin-bottom: var(--space-md);
+}
+
+.compose-aside h3:nth-child(1) {
+  margin-top: 0;
+}
+
+.compose-aside ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.compose-aside ul ul {
+  list-style: disc;
+  list-style-position: outside;
+  margin: 0 0 var(--space-lg);
+  padding: 0 0 var(--space-md) var(--space-xl);
+}
+
+.compose-aside ul ul ul {
+  list-style: circle;
+  padding-bottom: 0;
+}
+
+.compose-aside ul ul ul ul {
+  list-style: square;
+}
+
+.compose-aside ul ul ul {
+  margin: 0;
+}
+
+.compose-aside li li {
+  border-bottom: 1px solid var(--chalklands-mist);
+  padding: var(--space-md) 0;
+  line-height: 1.6;
+}
+
+.compose-aside li li li {
+  border-bottom: 0;
+  padding: var(--space-md) 0 0;
+}
+
+.compose-aside li li a {
+  padding: 0;
+  transition: padding-left 0.2s ease-in-out, color 0.2s ease-in-out;
+  font-size: 1.0625rem; /* Ensure links are readable */
+}
+
+.compose-aside li li a:hover {
+  padding-left: var(--space-xs);
+  color: var(--chalklands-navy);
+}
+
+.aside-change-layout {
+  float: left;
+}
+
+/*--------------------------------------------------------------
+Footer - Chalklands Design
+--------------------------------------------------------------*/
+.compose-footer {
+  background: var(--chalklands-navy);
+  color: var(--chalklands-white);
+  font-size: 0.9375rem;
+  padding: var(--space-3xl) 0;
+}
+
+.compose-footer .container {
+  padding: 0;
+}
+
+.compose-footer a {
+  color: var(--chalklands-sky);
+}
+
+.compose-footer a:hover {
+  color: var(--chalklands-white);
+}
+
+.compose-footer ul {
+  list-style: none;
+  padding: 0;
+}
+
+.compose-footer ul ul {
+  list-style: disc;
+  margin-bottom: var(--space-md);
+  padding-left: var(--space-lg);
+}
+
+.compose-footer li {
+  color: rgba(255, 255, 255, 0.7);
+}
+
+.compose-footer li li {
+  padding: var(--space-xs) 0 0;
+}
+
+.compose-footer h3 {
+  font-size: 1.25rem;
+  margin-top: 0;
+  color: var(--chalklands-white);
+  font-family: var(--font-sans);
+  font-weight: 600;
+}
+
+.compose-footer li p {
+  color: rgba(255, 255, 255, 0.85);
+}
+
+/* Footer Social */
+ul.compose-social {
+  list-style: none;
+  padding: 0;
+}
+
+ul.compose-social li {
+  display: inline-block;
+  margin: 0 var(--space-md) 0 0;
+}
+
+ul.compose-social li a {
+  color: rgba(255, 255, 255, 0.7);
+  font-size: 1.25rem;
+}
+
+ul.compose-social li a:hover {
+  color: var(--chalklands-white);
+}
+
+/* Footer Credit */
+.compose-credit {
+  font-size: 0.8125rem;
+  margin-top: var(--space-2xl);
+  text-align: center;
+}
+
+.compose-credit p {
+  border-top: 1px solid rgba(255, 255, 255, 0.2);
+  display: inline-block;
+  padding: var(--space-lg);
+  color: rgba(255, 255, 255, 0.6);
+}
+
+/*--------------------------------------------------------------
+Home v2 Layout
+--------------------------------------------------------------*/
+.compose-home-v2 .navbar-collapse.collapse {
+  text-align: center;
+  height: auto !important;
+  padding-bottom: 0;
+  overflow: visible !important;
+}
+
+.compose-home-v2 .navbar-collapse.collapse li {
+  text-align: left;
+}
+
+.compose-home-v2 .navbar-nav {
+  display: inline-block;
+  float: none;
+  margin: 0;
+}
+
+.compose-home-v2 .compose-box {
+  text-align: center;
+}
+
+.compose-home-v2 .compose-box h3 {
+  margin: 0;
+}
+
+.compose-home-v2 .compose-box .fa {
+  display: inherit;
+  margin: 0 0 var(--space-lg);
+}
+
+/*--------------------------------------------------------------
+Accessibility - Enhanced
+--------------------------------------------------------------*/
+/* Text meant only for screen readers */
+.screen-reader-text {
+  clip: rect(1px, 1px, 1px, 1px);
+  position: absolute !important;
+  height: 1px;
+  width: 1px;
+  overflow: hidden;
+}
+
+.screen-reader-text:hover,
+.screen-reader-text:active,
+.screen-reader-text:focus {
+  background-color: var(--chalklands-white);
+  border-radius: var(--radius-button);
+  box-shadow: 0 0 2px 2px rgba(0, 0, 0, 0.6);
+  clip: auto !important;
+  color: var(--chalklands-blue);
+  display: block;
+  font-size: 0.875rem;
+  font-weight: 600;
+  height: auto;
+  left: 5px;
+  line-height: normal;
+  padding: var(--space-lg) var(--space-xl);
+  text-decoration: none;
+  top: 5px;
+  width: auto;
+  z-index: 100000;
+}
+
+/* Focus styles for accessibility */
+a:focus,
+button:focus,
+input:focus,
+textarea:focus,
+select:focus {
+  outline: 2px solid var(--chalklands-sky);
+  outline-offset: 2px;
+}
+
+/*--------------------------------------------------------------
+Alignments
+--------------------------------------------------------------*/
+.alignleft {
+  display: inline;
+  float: left;
+  margin-right: var(--space-xl);
+}
+
+.alignright {
+  display: inline;
+  float: right;
+  margin-left: var(--space-xl);
+}
+
+.aligncenter {
+  clear: both;
+  display: block;
+  margin: 0 auto;
+}
+
+.alignnone,
+.alignnone img,
+.aligncenter,
+.aligncenter img,
+.alignleft,
+.alignleft img,
+.alignright,
+.alignright img {
+  height: auto;
+  max-width: 100%;
+}
+
+/*--------------------------------------------------------------
+Clearings
+--------------------------------------------------------------*/
+.clear:before,
+.clear:after,
+.entry-content:before,
+.entry-content:after,
+.comment-content:before,
+.comment-content:after,
+.site-header:after,
+.site-content:before,
+.site-content:after,
+.site-footer:before,
+.site-footer:after,
+.nav-links:after {
+  content: '';
+  display: table;
+}
+
+.clear:after,
+.entry-content:after,
+.comment-content:after,
+.site-content:after,
+.site-footer:after,
+.nav-links:after {
+  clear: both;
+}
+
+/*--------------------------------------------------------------
+Widgets - Chalklands Design
+--------------------------------------------------------------*/
+.widget {
+  margin: 0 0 var(--space-2xl);
+}
+
+/* Make sure select elements fit in widgets */
+.widget select {
+  max-width: 100%;
+}
+
+/* Search widget */
+.widget_search #search-submit {
+  display: none;
+}
+
+.widget_search .form-group {
+  margin: 0;
+}
+
+.searchform .col-xs-6 {
+  padding-left: 0;
+}
+
+.searchform #s {
+  color: var(--chalklands-bollard);
+  border-radius: var(--radius-button);
+  border: 1px solid var(--chalklands-mist);
+  padding: var(--space-sm) var(--space-md);
+}
+
+.searchform #s:focus {
+  color: var(--chalklands-asphalt);
+  border-color: var(--chalklands-blue);
+}
+
+/* Calendar */
+#calendar_wrap caption {
+  padding: 0 0 var(--space-md);
+  text-align: right;
+  color: var(--chalklands-navy);
+  font-weight: 600;
+}
+
+.widget_calendar th {
+  border: 1px solid var(--chalklands-mist);
+  padding: var(--space-xs) 0;
+  width: 1%;
+  text-align: center;
+  background-color: var(--chalklands-mist);
+  color: var(--chalklands-navy);
+}
+
+.widget_calendar td {
+  border: 1px solid var(--chalklands-mist);
+  text-align: center;
+}
+
+.widget_calendar td#prev {
+  padding: var(--space-sm) var(--space-md);
+  text-align: left;
+}
+
+.widget_calendar td#next {
+  padding: var(--space-sm) var(--space-md);
+  text-align: right;
+}
+
+.widget .post-date {
+  color: var(--chalklands-bollard);
+  font-size: 0.6875rem;
+  padding-left: var(--space-sm);
+}
+
+/*--------------------------------------------------------------
+Posts and Pages - Chalklands Design
+--------------------------------------------------------------*/
+.hentry {
+  margin: 0;
+}
+
+.byline,
+.updated {
+  display: none;
+}
+
+.single .byline,
+.group-blog .byline {
+  display: inline;
+}
+
+.page-content,
+.entry-summary {
+  margin: var(--space-lg) 0 0;
+}
+
+.entry-content {
+  border-bottom: 1px solid var(--chalklands-mist);
+  margin-bottom: var(--space-lg);
+}
+
+.single .entry-content,
+.page .entry-content {
+  border: 0;
+}
+
+.page-links {
+  clear: both;
+  margin: 0 0 var(--space-lg);
+}
+
+.entry-content p {
+  margin: 0 0 var(--space-lg);
+}
+
+/*--------------------------------------------------------------
+Blog Post Cards - Clean Standardized Layout
+--------------------------------------------------------------*/
+.compose-blog-post {
+  background: var(--chalklands-mist);
+  border-radius: var(--radius-soft);
+  padding: var(--space-md);
+  margin-bottom: var(--space-md) !important;
+  box-shadow: var(--shadow-subtle);
+  transition: box-shadow 0.2s ease, transform 0.2s ease;
+  overflow: hidden;
+}
+
+.compose-blog-post:hover {
+  box-shadow: var(--shadow-card);
+  transform: translateY(-2px);
+}
+
+/* Post Title */
+.compose-blog-post h2.entry-title {
+  margin: 0 0 var(--space-sm);
+  padding: 0 0 var(--space-xs) !important;
+  font-size: 1.25rem;
+  line-height: 1.3;
+  border-bottom: none !important;
+}
+
+.compose-blog-post h2.entry-title a {
+  color: var(--chalklands-navy);
+  text-decoration: none;
+  transition: color 0.2s ease;
+}
+
+.compose-blog-post h2.entry-title a:hover {
+  color: var(--chalklands-blue);
+}
+
+/* Standardized Image Container */
+.compose-blog-post .row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  gap: var(--space-md);
+}
+
+.compose-blog-post .compose-blog-image {
+  flex: 0 0 180px;
+  max-width: 180px;
+  margin: 0;
+  padding: 0 !important;
+}
+
+.compose-blog-post .compose-blog-image img {
+  width: 180px;
+  height: 120px;
+  object-fit: cover;
+  border-radius: var(--radius-soft);
+  display: block;
+}
+
+.compose-blog-post .compose-blog-text {
+  flex: 1;
+  min-width: 0;
+  padding: 0 !important;
+}
+
+/* Post Excerpt Text */
+.compose-blog-post .compose-blog-text p {
+  margin: 0 0 var(--space-sm);
+  color: var(--chalklands-asphalt);
+  line-height: 1.6;
+  font-size: 1rem;
+}
+
+/* Read More Button */
+.compose-blog-post .more-link,
+.compose-blog-post .read-more,
+.compose-blog-post a.btn.read-more,
+.compose-blog-post .compose-blog-text p button,
+.compose-blog-post button {
+  display: inline-block;
+  background: var(--chalklands-blue) !important;
+  color: var(--chalklands-white) !important;
+  padding: 6px 16px !important;
+  border-radius: var(--radius-button) !important;
+  font-size: 0.85rem !important;
+  font-weight: 600;
+  text-decoration: none !important;
+  border: none !important;
+  cursor: pointer;
+  transition: background-color 0.2s ease;
+  margin-top: var(--space-xs);
+}
+
+.compose-blog-post .more-link:hover,
+.compose-blog-post .read-more:hover,
+.compose-blog-post a.btn.read-more:hover,
+.compose-blog-post .compose-blog-text p button:hover,
+.compose-blog-post button:hover {
+  background: var(--chalklands-navy) !important;
+  text-decoration: none !important;
+}
+
+/* Post Meta (Date, Comments) - Inline compact style */
+.compose-blog-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-sm);
+  list-style: none;
+  padding: 0;
+  margin: var(--space-sm) 0 0;
+}
+
+.compose-blog-meta li {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 0.85rem;
+  color: var(--chalklands-bollard);
+  background: transparent;
+  padding: 0;
+  border-radius: 0;
+}
+
+.compose-blog-meta li i {
+  color: var(--chalklands-blue);
+  font-size: 0.8rem;
+}
+
+.compose-blog-meta li a {
+  color: var(--chalklands-blue);
+  text-decoration: none;
+}
+
+.compose-blog-meta li a:hover {
+  color: var(--chalklands-navy);
+}
+
+/* Category Links Styling */
+.compose-blog-meta .cat-links a {
+  display: inline-block;
+  background: var(--chalklands-meadow);
+  color: var(--chalklands-green);
+  padding: 2px 8px;
+  border-radius: var(--radius-button);
+  font-size: 0.75rem;
+  font-weight: 600;
+  margin-right: 4px;
+  text-decoration: none;
+}
+
+.compose-blog-meta .cat-links a:hover {
+  background: var(--chalklands-green);
+  color: var(--chalklands-white);
+}
+
+/* Tags Styling */
+.compose-blog-meta .tags-links a {
+  color: var(--chalklands-bollard);
+  font-size: 0.8rem;
+}
+
+.compose-blog-meta .tags-links a:hover {
+  color: var(--chalklands-blue);
+}
+
+/* Posts WITHOUT featured image - full width text */
+.compose-blog-post > .compose-blog-text {
+  padding: 0 !important;
+}
+
+/* Single Post Page - Different styling */
+.single .compose-blog-post,
+.page .compose-blog-post {
+  background: var(--chalklands-white);
+  padding: 0;
+  box-shadow: none;
+}
+
+.single .compose-blog-post:hover,
+.page .compose-blog-post:hover {
+  transform: none;
+  box-shadow: none;
+}
+
+/* Mobile responsive - stack image above text */
+@media (max-width: 576px) {
+  .compose-blog-post .row {
+    flex-direction: column;
+  }
+
+  .compose-blog-post .compose-blog-image {
+    flex: 0 0 auto;
+    max-width: 100%;
+    margin-bottom: var(--space-sm);
+  }
+
+  .compose-blog-post .compose-blog-image img {
+    width: 100%;
+    height: 160px;
+  }
+}
+
+.navigation {
+  width: 100%;
+}
+
+.nav-previous {
+  float: left;
+}
+
+.nav-next {
+  float: right;
+}
+
+/*--------------------------------------------------------------
+Comments - Chalklands Design
+--------------------------------------------------------------*/
+.comments-area {
+  border-top: 1px solid var(--chalklands-mist);
+  margin: var(--space-xl) 0 0;
+  padding-top: var(--space-xl);
+}
+
+.comments-area h3 {
+  font-size: 1.5rem;
+  margin-top: var(--space-lg);
+  line-height: 1.3;
+  color: var(--chalklands-navy);
+}
+
+.comment-content a {
+  word-wrap: break-word;
+}
+
+.form-submit {
+  display: block;
+}
+
+#comment {
+  width: 100%;
+  resize: vertical;
+  border: 1px solid var(--chalklands-mist);
+  border-radius: var(--radius-soft);
+  padding: var(--space-md);
+  font-family: var(--font-sans);
+}
+
+#comment:focus {
+  border-color: var(--chalklands-blue);
+  outline: none;
+}
+
+#comment,
+.comment-form input[type="text"],
+.comment-form input[type="email"],
+.comment-form input[type="url"] { border-radius: 2px; color: #999; padding: 3px 9px; }
+
+#comment:focus,
+.comment-form input[type="text"]:focus,
+.comment-form input[type="email"]:focus,
+.comment-form input[type="url"]:focus { color: #333; }
+
+.comment-list { list-style: none; margin: 0 0 48px 0; }
+
+.comment-author { font-size: 1rem; line-height: 1.7; }
+
+.comment-list .reply,
+.comment-metadata { font-size: 0.9375rem; line-height: 1.8; text-transform: uppercase; }
+
+.comment-list .reply { margin-top: 10px; }
+
+.comment-author .fn { font-weight: 900; }
+
+.comment-author a { color: #2b2b2b; }
+
+.comment-list .trackback a,
+.comment-list .pingback a,
+.comment-metadata a { color: #767676; }
+
+.comment-author a:hover,
+.comment-list .pingback a:hover,
+.comment-list .trackback a:hover,
+.comment-metadata a:hover { color: #41a62a; }
+
+.comment-list article,
+.comment-list .pingback,
+.comment-list .trackback {
+	border-top: 1px solid rgba(0, 0, 0, 0.1);
+	margin-bottom: 24px;
+	padding-top: 24px; }
+
+.comment-list > li:first-child > article,
+.comment-list > .pingback:first-child,
+.comment-list > .trackback:first-child { border-top: 0; }
+
+.comment-author { position: relative; }
+
+.comment-author .avatar { border: 1px solid #eee; border-radius: 50px; margin: 0 5px 0 0; padding: 2px; }
+
+.bypostauthor > article .fn:before {
+	content: "\f408";
+	margin: 0 2px 0 -2px;
+	position: relative;
+	top: -1px; }
+
+.says { display: none; }
+
+.comment-author { padding: 0 0 10px; }
+
+.comment-awaiting-moderation,
+.comment-content,
+.comment-list .reply,
+.comment-metadata { border-left: 1px dotted #eee; padding-left: 30px; }
+
+.comment-list .reply { background: #fefefe; display: inline; padding: 5px 5px 5px 30px; }
+
+.comment-edit-link { margin-left: 10px; }
+
+.comment-edit-link:before { }
+
+.comment-reply-link:before,
+.comment-reply-login:before { margin-right: 2px; }
+
+#cancel-comment-reply-link { background: var(--chalklands-mist); border-right: 1px dotted var(--chalklands-bollard); padding: var(--space-sm) var(--space-xl) var(--space-sm) var(--space-sm); width: auto; font-size: 1rem; }
+
+.comment-content {
+	-webkit-hyphens: auto;
+	-moz-hyphens:    auto;
+	-ms-hyphens:     auto;
+	hyphens:         auto;
+	word-wrap: break-word; }
+
+.comment-content ul,
+.comment-content ol { margin: 0 0 24px 22px; }
+
+.comment-content li > ul,
+.comment-content li > ol { margin-bottom: 0; }
+
+.comment-content > :last-child { margin-bottom: 0; }
+
+.comment-content p { padding: 0 0 10px; }
+
+.comment-list .children { list-style: none; margin-left: 15px; }
+
+.comment-respond { margin-bottom: 24px; padding: 0; }
+
+.comment .comment-respond { margin-top: 24px; }
+
+.comment-notes,
+.comment-awaiting-moderation,
+.logged-in-as,
+.no-comments,
+.form-allowed-tags,
+.form-allowed-tags code { color: #767676; }
+
+.comment-notes,
+.comment-awaiting-moderation,
+.logged-in-as { font-size: 1rem; font-style: italic; line-height: 1.7; }
+
+.no-comments {
+	font-size: 1.125rem;
+	font-weight: 700;
+	line-height: 1.5;
+	margin-top: 24px;
+	text-transform: uppercase; }
+
+.comment-form label { display: block; }
+
+.comment-form input[type="text"],
+.comment-form input[type="email"],
+.comment-form input[type="url"] { width: 50%; }
+
+.form-allowed-tags,
+.form-allowed-tags code { font-size: 0.9375rem; line-height: 1.6; }
+
+.required { color: #c0392b; }
+
+.comment-reply-title small a {
+	color: #2b2b2b;
+	float: right;
+	height: 24px;
+	overflow: hidden;
+	width: 24px; }
+
+.comment-reply-title small a:hover { color: #41a62a; }
+
+.comment-reply-title small a:before { font-size: 32px; }
+
+.comment-navigation {
+	font-size: 1rem;
+	line-height: 1.8;
+	margin-bottom: 48px;
+	text-transform: uppercase; }
+
+.comment-navigation .nav-next,
+.comment-navigation .nav-previous { display: inline-block; }
+
+.comment-navigation .nav-previous a { margin-right: 10px; }
+
+#comment-nav-above { margin-top: 36px; margin-bottom: 0; }
+
+ol.comment-list { margin: 0 0 30px; padding: 0; }
+
+
+/*--------------------------------------------------------------
+Infinite scroll
+--------------------------------------------------------------*/
+/* Globally hidden elements when Infinite Scroll is supported and in use. */
+.infinite-scroll .paging-navigation, /* Older / Newer Posts Navigation (always hidden) */
+.infinite-scroll.neverending .site-footer { /* Theme Footer (when set to scrolling) */
+	display: none; }
+/* When Infinite Scroll has reached its end we need to re-display elements that were hidden (via .neverending) before */
+.infinity-end.neverending .site-footer { display: block; }
+
+
+/*--------------------------------------------------------------
+Media
+--------------------------------------------------------------*/
+.page-content img.wp-smiley,
+.entry-content img.wp-smiley,
+.comment-content img.wp-smiley {
+	border: none;
+	margin-bottom: 0;
+	margin-top: 0;
+	padding: 0; }
+/* Make sure embeds and iframes fit their containers */
+embed,
+iframe,
+object { max-width: 100%; }
+
+
+/*--------------------------------------------------------------
+ Captions
+--------------------------------------------------------------*/
+.wp-caption {
+	margin-bottom: 1.5em;
+	max-width: 100%; text-align: right; }
+.wp-caption img[class*="wp-image-"] {
+	display: block;
+	margin: 0 auto; }
+.wp-caption-text { border-bottom: 1px solid #eee; color: #999; display: inline-block;
+	text-align: right; font-weight: bold; }
+.wp-caption .wp-caption-text {
+	margin: 0.8075em 0 0; }
+
+
+/*--------------------------------------------------------------
+Galleries
+--------------------------------------------------------------*/
+.gallery { margin-bottom: 16px; }
+.gallery:after { clear: both; content: ' '; display: table; }
+
+.gallery-item {
+	float: left;
+	margin: 0 4px 4px 0;
+	overflow: hidden;
+	position: relative; }
+
+.gallery-columns-1 .gallery-item { max-width: 100%; }
+
+.gallery-columns-2 .gallery-item {
+	max-width: 48%;
+	max-width: -webkit-calc(50% - 4px);
+	max-width:         calc(50% - 4px); }
+
+.gallery-columns-3 .gallery-item {
+	max-width: 32%;
+	max-width: -webkit-calc(33.3% - 4px);
+	max-width:         calc(33.3% - 4px); }
+
+.gallery-columns-4 .gallery-item {
+	max-width: 23%;
+	max-width: -webkit-calc(25% - 4px);
+	max-width:         calc(25% - 4px); }
+
+.gallery-columns-5 .gallery-item {
+	max-width: 19%;
+	max-width: -webkit-calc(20% - 4px);
+	max-width:         calc(20% - 4px); }
+
+.gallery-columns-6 .gallery-item {
+	max-width: 15%;
+	max-width: -webkit-calc(16.7% - 4px);
+	max-width:         calc(16.7% - 4px); }
+
+.gallery-columns-7 .gallery-item {
+	max-width: 13%;
+	max-width: -webkit-calc(14.28% - 4px);
+	max-width:         calc(14.28% - 4px); }
+
+.gallery-columns-8 .gallery-item {
+	max-width: 11%;
+	max-width: -webkit-calc(12.5% - 4px);
+	max-width:         calc(12.5% - 4px); }
+
+.gallery-columns-9 .gallery-item {
+	max-width: 9%;
+	max-width: -webkit-calc(11.1% - 4px);
+	max-width:         calc(11.1% - 4px); }
+
+.gallery-columns-1 .gallery-item:nth-of-type(1n),
+.gallery-columns-2 .gallery-item:nth-of-type(2n),
+.gallery-columns-3 .gallery-item:nth-of-type(3n),
+.gallery-columns-4 .gallery-item:nth-of-type(4n),
+.gallery-columns-5 .gallery-item:nth-of-type(5n),
+.gallery-columns-6 .gallery-item:nth-of-type(6n),
+.gallery-columns-7 .gallery-item:nth-of-type(7n),
+.gallery-columns-8 .gallery-item:nth-of-type(8n),
+.gallery-columns-9 .gallery-item:nth-of-type(9n) { margin-right: 0; }
+
+.gallery-columns-1.gallery-size-medium figure.gallery-item:nth-of-type(1n+1),
+.gallery-columns-1.gallery-size-thumbnail figure.gallery-item:nth-of-type(1n+1),
+.gallery-columns-2.gallery-size-thumbnail figure.gallery-item:nth-of-type(2n+1),
+.gallery-columns-3.gallery-size-thumbnail figure.gallery-item:nth-of-type(3n+1) { clear: left; }
+
+.gallery-caption {
+	background-color: rgba(0, 0, 0, 0.7);
+	box-sizing: border-box;
+	color: var(--chalklands-white);
+	font-size: 1rem;
+	line-height: 1.5;
+	margin: 0;
+	max-height: 50%;
+	opacity: 0;
+	padding: var(--space-sm) var(--space-md);
+	position: absolute;
+	bottom: 0;
+	left: 0;
+	text-align: left;
+	width: 100%;
+	transition: opacity ease-in 250ms; }
+
+.gallery-caption:before {
+	content: "";
+	height: 100%;
+	min-height: 49px;
+	position: absolute;
+	top: 0;
+	left: 0;
+	width: 100%; }
+
+.gallery-item:hover .gallery-caption { opacity: 1; transition: opacity ease-out 250ms; }
+
+.gallery-columns-7 .gallery-caption,
+.gallery-columns-8 .gallery-caption,
+.gallery-columns-9 .gallery-caption { display: none; }
+
+
+/*--------------------------------------------------------------
+Responsive Styles
+--------------------------------------------------------------*/
+
+@media (min-width: 991px) and (max-width: 1600px) {
+
+/* Compose Carousel */
+.compose-carousel-image .carousel .item { height: 400px; }
+
+/* Compose Carousel in Full Width Template */
+.compose-content-full .carousel .item  { background-size: 100% auto; height: 400px; }
+
+}
+
+@media screen and (max-width: 990px) {
+
+/* Compose Carousel in Full Width Template */
+.compose-content-full .carousel .item  { background-size: 100%; height: 200px; }
+
+}
+
+@media screen and (min-width: 783px) {
+	/* Primary Navigation */
+
+	.primary-navigation { padding: 0; }
+
+	.primary-navigation .menu-toggle { display: none; padding: 0; }
+
+	.primary-navigation .nav-menu { border-bottom: 0; display: block; margin: 0; padding: 0; }
+
+	.primary-navigation.toggled-on { border-bottom: 0; margin: 0; padding: 0; }
+
+	.primary-navigation li { border: 0; display: inline-block; position: relative; }
+
+	.primary-navigation a { display: inline-block; padding: 10px 15px; white-space: nowrap; color: #ccc; font-weight: 400; }
+
+	.primary-navigation .current-menu-item a { background-color: #111; }
+	.primary-navigation li.current-menu-item a  { background-color: #111; }
+	
+	.primary-navigation li.current-menu-item li a { background-color: #333; }
+	.primary-navigation li:hover  { background-color: #111; }
+	
+	.primary-navigation ul ul {
+		background-color: #333;
+		float: left;
+		margin: 0;
+		position: absolute;
+		padding: 0;
+		left: -999em;
+		z-index: 99999; }
+
+	.primary-navigation li li {
+		border: 0;
+		display: block;
+		height: auto;
+		line-height: 1.0909090909; }
+
+	.primary-navigation ul ul ul { left: -999em; top: 0; }
+
+	.primary-navigation ul ul a { padding: 10px 15px; white-space: normal; width: 180px; }
+
+	.primary-navigation li:hover > a,
+	.primary-navigation li.focus > a { background-color: var(--chalklands-blue); color: var(--chalklands-white); }
+
+	.primary-navigation ul ul a:hover,
+	.primary-navigation ul ul li.focus > a { background-color: var(--chalklands-mist); }
+
+	.primary-navigation ul li:hover > ul,
+	.primary-navigation ul li.focus > ul { left: auto; }
+
+	.primary-navigation ul ul li:hover > ul,
+	.primary-navigation ul ul li.focus > ul { left: 100%; }
+
+	.primary-navigation .menu-item-has-children > a,
+	.primary-navigation .page_item_has_children > a { padding-right: 26px; }
+
+	.primary-navigation .menu-item-has-children > a:after,
+	.primary-navigation .page_item_has_children > a:after {
+		-webkit-font-smoothing: antialiased;
+		content: "\f0d7";
+		display: inline-block;
+		font: normal 12px/1 FontAwesome;
+		position: absolute;
+		right: 12px;
+		top: 13px;
+		vertical-align: text-bottom; }
+
+	.primary-navigation li .menu-item-has-children > a,
+	.primary-navigation li .page_item_has_children > a { padding-right: 20px; width: 180px; 	}
+
+	.primary-navigation .menu-item-has-children li.menu-item-has-children > a:after,
+	.primary-navigation .menu-item-has-children li.page_item_has_children > a:after,
+	.primary-navigation .page_item_has_children li.menu-item-has-children > a:after,
+	.primary-navigation .page_item_has_children li.page_item_has_children > a:after {
+		content: "\f0da";
+		right: 8px;
+		top: 10px; }
+}
+
+@media screen and (max-width: 768px) {
+
+.primary-navigation.toggled-on ul.nav-menu { margin: 20px 0 0; }
+.navbar-toggle { border: 0; }
+.navbar-collapse { border: 0; }
+
+ 
+  
+/* Header */
+.compose-logo { text-align: center; padding-top: 10px; padding-bottom: 10px; }
+.compose-social { text-align: center; padding-top: 0; padding-bottom: 10px; }
+
+
+/* Navigation */
+.navbar-nav { margin-left: 0; margin-right: 0; }
+
+
+/* Compose Breadcrumbs */
+.compose-breadcrumbs { padding-left: 15px; padding-right: 15px; }
+
+
+/* Static Image */
+.compose-caption p { line-height: 1.5; }
+
+
+/* Compose Action */
+.compose-action-text { text-align: center; }
+.compose-action .text-right { margin: 10px 0 0; text-align: center; }
+
+
+/* Compose Boxes */
+.compose-box { text-align: center; }
+.compose-boxes [class*="col-"] { padding: 0; }
+.compose-boxes [class*="col-"]:last-child p { margin: 0; }
+.compose-boxes [class*="col-"]:last-child .btn { padding-bottom: 0; }
+
+.compose-services .compose-boxes [class*="col-"] { padding: 0 15px; }
+
+
+/* Compose Preview */
+.compose-preview .compose-preview-image { display: inherit; float: left; padding: 0 0 20px; }
+.compose-preview .compose-preview-image img { display: block; margin: auto; }
+.compose-preview .compose-preview-text { display: inherit; float: left; }
+
+
+/* Compose Content */
+
+
+	/* Compose Product Intro */
+	.compose-product-intro-image { padding: 0 0 10px; }
+	
+	/* Compose Portfolio */
+	.compose-portfolio .caption { padding: 10% 0 0; }
+	.compose-portfolio .modal-dialog img { display: block; margin: auto; }
+	
+	/* Compose Services */		
+	.compose-services  .compose-services-feature-media { padding-left: 0; padding-right: 0; }
+	.compose-services  .compose-services-feature-media img { display: block; margin: auto; }
+	.compose-services-action { padding: 40px 0 30px; }
+	.compose-services-action-content, .compose-services-action-media { padding-right: 0; }
+	
+
+/* Compose Aside */
+.compose-aside { padding: 0; }
+
+
+/* Comments */
+.comment-form input[type="text"],
+.comment-form input[type="email"],
+.comment-form input[type="url"] { width: 100%; }
+
+
+}
+
+
+@media screen and (max-width: 767px) {
+  
+/* Compose Boxes */
+.compose-boxes { padding-bottom: 10px }
+.compose-boxes [class*="col-"] { padding: 0 0 30px; }
+  
+
+/* Compose Content */
+	.compose-content { padding: 0; }
+	
+	
+	/* Compose Portfolio */
+	.compose-portfolio .caption { padding: 15% 0 0; }
+
+	
+	/* Compose Services */
+	.compose-services .compose-boxes [class*="col-"] { padding: 0 15px 20px; }
+	.compose-services-action-content p { margin: 0 20px 10px; }
+	
+	
+	/* Compose Blog Post */
+	.compose-blog-post .compose-blog-image img { display: block; margin: 0 auto 10px; }
+	.compose-blog-post [class*="col-"] { padding: 0; }
+	.compose-blog-post .compose-blog-image ul { text-align: center; }
+	
+}
+
+@media screen and (max-width: 640px) {
+
+body { font-size: 16px; } /* Keep readable on small screens - accessibility */
+
+
+/* Static Image */
+.compose-caption h2 { font-size: 1.5rem; font-weight: 700; }
+.compose-caption p { font-size: 1.125rem; line-height: 1.5; }
+.compose-caption { right: 10%; left: 10%; }
+
+
+/* Compose Content */
+
+	/* Compose Blog Post */
+	.compose-blog-post .compose-blog-image ul { text-align: left; }
+
+}
+
+@media screen and (max-width: 480px) {
+
+/* Compose Carousel */
+
+.carousel .compose-caption h2 { font-size: 1.25rem; }
+.carousel .compose-caption p { font-size: 1rem; margin: var(--space-sm) 0 0; }
+
+/* Compose Boxes */
+.compose-box .fa { font-size: 1.75rem; }
+
+
+/* Compose Portfolio */
+.compose-portfolio .caption h4 { font-size: 1.125rem; }
+.compose-portfolio .caption p { display: none; }
+.compose-portfolio .caption .fa { font-size: 1.125rem; }
+.compose-portfolio .caption { position: absolute; padding: 10% 0 0; top: -150%; }
+
+}

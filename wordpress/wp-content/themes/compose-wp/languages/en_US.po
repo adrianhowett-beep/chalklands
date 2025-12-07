@@ -1,0 +1,659 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: compose\n"
+"POT-Creation-Date: 2015-11-17 22:26+0530\n"
+"PO-Revision-Date: 2015-11-17 22:27+0530\n"
+"Last-Translator: \n"
+"Language-Team: \n"
+"Language: en_US\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"X-Generator: Poedit 1.8.4\n"
+"X-Poedit-Basepath: .\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+"X-Poedit-SourceCharset: UTF-8\n"
+"X-Poedit-KeywordsList: __;_e\n"
+"X-Poedit-SearchPath-0: .\n"
+
+#: 404.php:15 blog.php:24 index.php:21
+msgid "homepage"
+msgstr ""
+
+#: 404.php:15 blog.php:24 functions.php:274 index.php:21
+msgid "Home"
+msgstr ""
+
+#: 404.php:22
+msgid "Oops! That page can&rsquo;t be found."
+msgstr ""
+
+#: 404.php:26
+msgid ""
+"It looks like nothing was found at this location. Maybe try one of the links "
+"below or a search?"
+msgstr ""
+
+#: 404.php:34
+msgid "Most Used Categories"
+msgstr ""
+
+#. translators: %1$s: smiley
+#: 404.php:51
+#, php-format
+msgid "Try looking in the monthly archives. %1$s"
+msgstr ""
+
+#: comments.php:35 comments.php:53
+msgid "Comment navigation"
+msgstr ""
+
+#: comments.php:36 comments.php:54
+msgid "&larr; Older Comments"
+msgstr ""
+
+#: comments.php:37 comments.php:55
+msgid "Newer Comments &rarr;"
+msgstr ""
+
+#: comments.php:65
+msgid "Comments are closed."
+msgstr ""
+
+#: compose-home-carousel.php:77 compose-home.php:48
+msgid "Your Featured Page Title"
+msgstr ""
+
+#: compose-home-carousel.php:78 compose-home.php:49
+msgid "Start by editing the Home Template in your Customize panel"
+msgstr ""
+
+#: compose-home-carousel.php:79 compose-home.php:50
+msgid "Set your featured Page"
+msgstr ""
+
+#: compose-home-carousel.php:102 compose-home.php:73
+msgid "Get Started"
+msgstr ""
+
+#: compose-home-carousel.php:129 compose-home-carousel.php:155
+#: compose-home-carousel.php:181 compose-home.php:100 compose-home.php:126
+#: compose-home.php:152
+msgid "read more..."
+msgstr ""
+
+#. translators: used between list items, there is a space after the comma
+#: content-aside.php:38 content-audio.php:36 content-gallery.php:36
+#: content-image.php:53 content-link.php:32 content-quote.php:32
+#: content-status.php:42 content-video.php:36 content.php:76
+msgid ", "
+msgstr ""
+
+#: content-aside.php:42 content-audio.php:40 content-gallery.php:40
+#: content-image.php:57 content-link.php:36 content-quote.php:36
+#: content-status.php:46 content-video.php:40 content.php:80
+#, php-format
+msgid "%1$s"
+msgstr ""
+
+#: content-aside.php:50 content-audio.php:47 content-gallery.php:48
+#: content-image.php:33 content-image.php:64 content-link.php:44
+#: content-quote.php:44 content-search.php:24 content-status.php:52
+#: content-video.php:47 content.php:54 content.php:87 inc/widgets.php:194
+msgid "Comment"
+msgstr ""
+
+#: content-aside.php:50 content-audio.php:47 content-gallery.php:48
+#: content-image.php:33 content-image.php:64 content-link.php:44
+#: content-quote.php:44 content-search.php:24 content-status.php:52
+#: content-video.php:47 content.php:54 content.php:87 inc/widgets.php:194
+msgid "1"
+msgstr ""
+
+#: content-aside.php:50 content-audio.php:47 content-gallery.php:48
+#: content-image.php:33 content-image.php:64 content-link.php:44
+#: content-quote.php:44 content-search.php:24 content-status.php:52
+#: content-video.php:47 content.php:54 content.php:87 inc/widgets.php:194
+msgid "%"
+msgstr ""
+
+#: content-aside.php:52 content-audio.php:49 content-gallery.php:50
+#: content-image.php:35 content-image.php:66 content-link.php:46
+#: content-page.php:31 content-quote.php:46 content-search.php:26
+#: content-status.php:53 content-video.php:49 content.php:56 content.php:89
+#: full-width.php:50 image.php:39
+msgid "Edit"
+msgstr ""
+
+#: content-none.php:13
+msgid "Nothing found"
+msgstr ""
+
+#: content-none.php:19
+#, php-format
+msgid ""
+"Ready to publish your first post? <a href=\"%1$s\">Get started here</a>."
+msgstr ""
+
+#: content-none.php:23
+msgid "Sorry, but we can&rsquo;t find what you are looking for."
+msgstr ""
+
+#: content-none.php:28
+msgid ""
+"It seems we can&rsquo;t find what you&rsquo;re looking for. Perhaps "
+"searching can help."
+msgstr ""
+
+#: content-page.php:26 content.php:40 full-width.php:45 image.php:61
+msgid "Pages:"
+msgstr ""
+
+#: content-status.php:27
+msgid "Updated by"
+msgstr ""
+
+#: content.php:36 inc/widgets.php:127 inc/widgets.php:172
+msgid "Continue reading <span class=\"meta-nav\">&rarr;</span>"
+msgstr ""
+
+#: footer.php:76
+#, php-format
+msgid "Built with %1$s"
+msgstr ""
+
+#: functions.php:53
+msgid "read more"
+msgstr ""
+
+#: functions.php:59
+msgid "Primary Menu"
+msgstr ""
+
+#: functions.php:80
+msgid "Name"
+msgstr ""
+
+#: functions.php:82
+msgid "Email"
+msgstr ""
+
+#: functions.php:84
+msgid "Website"
+msgstr ""
+
+#: functions.php:102
+msgid "Post Comment"
+msgstr ""
+
+#: functions.php:126
+msgid "Search for:"
+msgstr ""
+
+#: functions.php:149
+msgid "Sidebar"
+msgstr ""
+
+#: functions.php:151
+msgid "Main sitewide Sidebar"
+msgstr ""
+
+#: functions.php:159
+msgid "Footer 1"
+msgstr ""
+
+#: functions.php:161
+msgid "Left most Footer widget"
+msgstr ""
+
+#: functions.php:169
+msgid "Footer 2"
+msgstr ""
+
+#: functions.php:171
+msgid "2nd from left Footer widget"
+msgstr ""
+
+#: functions.php:179
+msgid "Footer 3"
+msgstr ""
+
+#: functions.php:181
+msgid "2nd from right Footer widget"
+msgstr ""
+
+#: functions.php:189
+msgid "Footer 4"
+msgstr ""
+
+#: functions.php:191
+msgid "Right most Footer widget"
+msgstr ""
+
+#: functions.php:375
+msgid "About Compose"
+msgstr ""
+
+#: functions.php:376
+msgid ""
+"<p>Thank you for creating with Compose.</p>\n"
+"\t\t\t\t\t\t\t\t\t\t<p><span class=\"dashicons dashicons-book\"></span> "
+"<strong><a href=\"http://www.weborithm.com/compose/wordpress-documentation/"
+"\">Compose Documentation</a></strong></p>\n"
+"\t\t\t\t\t\t\t\t\t\t<p><span class=\"dashicons dashicons-admin-comments\"></"
+"span> <strong><a href=\"https://wordpress.org/support/view/theme-reviews/"
+"compose-wp#postform\">Rate our theme on WordPress</a></strong></p>\n"
+"\t\t\t\t\t\t\t\t\t\t<p><span class=\"dashicons dashicons-businessman\"></"
+"span> <strong><a href=\"http://www.weborithm.com/compose\">Upgrade to Pro</"
+"a></strong></p>\n"
+"\t\t\t\t"
+msgstr ""
+
+#: functions.php:388
+msgid "Support Compose Development"
+msgstr ""
+
+#: functions.php:389
+msgid ""
+"<strong><a href=\"https://www.paypal.com/cgi-bin/webscr?cmd=_s-"
+"xclick&hosted_button_id=9LKN8649QEUVG\">Click here to help this theme stay "
+"updated and improving! Suggested amount: $10</a></strong>"
+msgstr ""
+
+#: functions.php:399
+msgid "Compose Settings"
+msgstr ""
+
+#: functions.php:400
+msgid ""
+"Customize your \"Home\" template with featured content, call to actions and "
+"a preview section"
+msgstr ""
+
+#: functions.php:408
+msgid "Main Settings"
+msgstr ""
+
+#: functions.php:409
+msgid ""
+"Home Page Width applies only to the \"Home\" templates. Blog Layout applies "
+"only to your Posts."
+msgstr ""
+
+#: functions.php:419
+msgid "Upload your logo"
+msgstr ""
+
+#: functions.php:429
+msgid "Home Page Width"
+msgstr ""
+
+#: functions.php:432
+msgid "Full Width"
+msgstr ""
+
+#: functions.php:433
+msgid "Boxed"
+msgstr ""
+
+#: functions.php:443
+msgid "Site Padding"
+msgstr ""
+
+#: functions.php:456
+msgid "Content Padding"
+msgstr ""
+
+#: functions.php:457
+msgid "Shorthand CSS supported e.g. 10px 20px"
+msgstr ""
+
+#: functions.php:470
+msgid "Blog Layout"
+msgstr ""
+
+#: functions.php:473
+msgid "Align Sidebar Left"
+msgstr ""
+
+#: functions.php:474
+msgid "Align Sidebar Right"
+msgstr ""
+
+#: functions.php:484
+msgid "Footer Widgets"
+msgstr ""
+
+#: functions.php:487
+msgid "One"
+msgstr ""
+
+#: functions.php:488
+msgid "Two"
+msgstr ""
+
+#: functions.php:489
+msgid "Three"
+msgstr ""
+
+#: functions.php:490
+msgid "Four"
+msgstr ""
+
+#: functions.php:518
+msgid "Show Breadcrumb Navigation"
+msgstr ""
+
+#: functions.php:522
+msgid "Yes"
+msgstr ""
+
+#: functions.php:523
+msgid "No"
+msgstr ""
+
+#: functions.php:533
+msgid "\"Home\" Template"
+msgstr ""
+
+#: functions.php:534
+msgid ""
+"Select a single \"Page\" to feature. Featured image will be used as "
+"background. Title and excerpt will also be used."
+msgstr ""
+
+#: functions.php:542
+msgid "Select a Page"
+msgstr ""
+
+#: functions.php:551
+msgid "Customize and Show \"Read More\""
+msgstr ""
+
+#: functions.php:560
+msgid "\"Home Carousel\" Template"
+msgstr ""
+
+#: functions.php:561
+msgid ""
+"Select a single \"Category\" to feature as a carousel. The three latest "
+"Posts will be used. Featured images will be used as background. Titles and "
+"excerpts will also be used."
+msgstr ""
+
+#: functions.php:569
+msgid "Select a Category"
+msgstr ""
+
+#: functions.php:578
+msgid "Call to Action"
+msgstr ""
+
+#: functions.php:579
+msgid "Set a call to action invitation"
+msgstr ""
+
+#: functions.php:587
+msgid "Call to Action text"
+msgstr ""
+
+#: functions.php:595
+msgid "Call to Action button icon"
+msgstr ""
+
+#: functions.php:606
+msgid "Call to Action button text"
+msgstr ""
+
+#: functions.php:614
+msgid "Call to Action button link"
+msgstr ""
+
+#: functions.php:626
+msgid "Feature Grid"
+msgstr ""
+
+#: functions.php:627
+msgid ""
+"Select pages to feature in 3 section grid. NOTE: First Page is required to "
+"show the section. Icons are optional."
+msgstr ""
+
+#: functions.php:635
+msgid "First Icon"
+msgstr ""
+
+#: functions.php:648
+msgid "First Page"
+msgstr ""
+
+#: functions.php:657
+msgid "Second Icon"
+msgstr ""
+
+#: functions.php:670
+msgid "Second Page"
+msgstr ""
+
+#: functions.php:679
+msgid "Third Icon"
+msgstr ""
+
+#: functions.php:692
+msgid "Third Page"
+msgstr ""
+
+#: functions.php:703
+msgid "Preview Section"
+msgstr ""
+
+#: functions.php:704
+msgid ""
+"Add content to serve as a preview, you can even upload an image (the image "
+"will not show unless Content is entered)."
+msgstr ""
+
+#: functions.php:713
+msgid "Preview Content"
+msgstr ""
+
+#: functions.php:723
+msgid "Preview Image"
+msgstr ""
+
+#: functions.php:732
+msgid "Social Links"
+msgstr ""
+
+#: functions.php:733
+msgid "Add social media links to your home page header section"
+msgstr ""
+
+#: functions.php:742
+msgid "Facebook"
+msgstr ""
+
+#: functions.php:754
+msgid "Twitter"
+msgstr ""
+
+#: functions.php:766
+msgid "Pinterest"
+msgstr ""
+
+#: functions.php:778
+msgid "Google+"
+msgstr ""
+
+#: functions.php:790
+msgid "Linkedin"
+msgstr ""
+
+#: functions.php:802
+msgid "YouTube"
+msgstr ""
+
+#: functions.php:814
+msgid "Save your color settings and refresh the page to preview your changes."
+msgstr ""
+
+#: functions.php:824
+msgid "Titles Color"
+msgstr ""
+
+#: functions.php:837
+msgid "Link Color"
+msgstr ""
+
+#: functions.php:850
+msgid "Link Hover Color"
+msgstr ""
+
+#: functions.php:863
+msgid "Footer Background"
+msgstr ""
+
+#: functions.php:876
+msgid "Menu Background"
+msgstr ""
+
+#: functions.php:889
+msgid "Menu Background, Active + Hover"
+msgstr ""
+
+#: functions.php:902
+msgid "Menu Links (overwrites Link Color on Navigation)"
+msgstr ""
+
+#: functions.php:928
+msgid "&mdash; Select &mdash;"
+msgstr ""
+
+#: header.php:28
+msgid "Skip to content"
+msgstr ""
+
+#: header.php:114
+msgid "Toggle navigation"
+msgstr ""
+
+#: image.php:35
+msgid "Full size"
+msgstr ""
+
+#: image.php:72
+msgid "Previous Image"
+msgstr ""
+
+#: image.php:73
+msgid "Next Image"
+msgstr ""
+
+#: inc/template-tags.php:21
+msgid "Posts navigation"
+msgstr ""
+
+#: inc/template-tags.php:25
+msgid ""
+"<span class=\"meta-nav\"><i class=\"fa fa-angle-left\"></i></span> Older "
+"posts"
+msgstr ""
+
+#: inc/template-tags.php:29
+msgid ""
+"Newer posts <span class=\"meta-nav\"><i class=\"fa fa-angle-right\"></i></"
+"span>"
+msgstr ""
+
+#: inc/template-tags.php:52
+msgid "Post navigation"
+msgstr ""
+
+#: inc/widgets.php:34
+msgid "Compose Ephemera"
+msgstr ""
+
+#: inc/widgets.php:36
+msgid ""
+"Use this widget to list your recent Aside, Quote, Video, Audio, Image, "
+"Gallery, and Link posts."
+msgstr ""
+
+#: inc/widgets.php:54
+msgid "Images"
+msgstr ""
+
+#: inc/widgets.php:55
+msgid "More images"
+msgstr ""
+
+#: inc/widgets.php:58
+msgid "Videos"
+msgstr ""
+
+#: inc/widgets.php:59
+msgid "More videos"
+msgstr ""
+
+#: inc/widgets.php:62
+msgid "Audio"
+msgstr ""
+
+#: inc/widgets.php:63
+msgid "More audio"
+msgstr ""
+
+#: inc/widgets.php:66
+msgid "Quotes"
+msgstr ""
+
+#: inc/widgets.php:67
+msgid "More quotes"
+msgstr ""
+
+#: inc/widgets.php:70
+msgid "Links"
+msgstr ""
+
+#: inc/widgets.php:71
+msgid "More links"
+msgstr ""
+
+#: inc/widgets.php:74
+msgid "Galleries"
+msgstr ""
+
+#: inc/widgets.php:75
+msgid "More galleries"
+msgstr ""
+
+#: inc/widgets.php:79
+msgid "Asides"
+msgstr ""
+
+#: inc/widgets.php:80
+msgid "More asides"
+msgstr ""
+
+#. translators: used with More archives link
+#: inc/widgets.php:206
+#, php-format
+msgid "%s <span class=\"meta-nav\">&rarr;</span>"
+msgstr ""
+
+#: inc/widgets.php:255
+msgid "Title:"
+msgstr ""
+
+#: inc/widgets.php:258
+msgid "Number of posts to show:"
+msgstr ""
+
+#: inc/widgets.php:261
+msgid "Post format to show:"
+msgstr ""
+
+#: search.php:19
+#, php-format
+msgid "Search Results for: %s"
+msgstr ""

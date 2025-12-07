@@ -1,0 +1,69 @@
+# WordPress core files (keep only wp-content customizations)
+wordpress/wp-admin/
+wordpress/wp-includes/
+wordpress/wp-*.php
+wordpress/index.php
+wordpress/license.txt
+wordpress/readme.html
+wordpress/xmlrpc.php
+
+# WordPress config (contains sensitive credentials)
+wordpress/wp-config.php
+
+# Uploads (large media files - back up separately)
+wordpress/wp-content/uploads/
+
+# Languages (can be reinstalled)
+wordpress/wp-content/languages/
+
+# Cache and temp files
+wordpress/wp-content/cache/
+wordpress/wp-content/upgrade/
+wordpress/wp-content/backup*/
+wordpress/wp-content/backups/
+wordpress/wp-content/wflogs/
+wordpress/wp-content/updraft/
+
+# Debug logs
+wordpress/wp-content/debug.log
+*.log
+
+# Default/bundled themes (keep only compose-wp custom theme)
+wordpress/wp-content/themes/twenty*/
+
+# All plugins (can be reinstalled via WordPress)
+wordpress/wp-content/plugins/
+
+# Plugin-generated files
+wordpress/wp-content/advanced-cache.php
+wordpress/wp-content/object-cache.php
+wordpress/wp-content/db.php
+
+# OS files
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# IDE/Editor files
+.idea/
+.vscode/
+*.swp
+*.swo
+*~
+
+# Node modules (if using build tools)
+node_modules/
+
+# Environment files
+.env
+.env.local
+.env.*.local
+
+# Database exports
+*.sql
+*.sql.gz
+
+# Compiled files
+*.css.map
+*.js.map
+

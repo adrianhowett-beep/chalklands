@@ -1,0 +1,95 @@
+11:06 PM 11/16/2015
+
+v1.2
+
+- Moved menu customize options into Main Settings
+- Moved menu color options into Colors
+- New site narrow/wide layout option
+- Fixed Bootstrap grid heirarchy
+- Select footer widget count
+- Set headline color
+- Created blog page
+- Updated Post Format templates
+- Add padding to site
+- Add padding to content
+- Add social in header
+- Removed multiple child navigation option
+
+
+
+==================
+
+
+9:40 AM 5/22/2015
+
+v1.1.3 + v1.1.4
+
+- Minor CSS fixes and fixed double browser title bug
+
+
+==================
+
+
+11:05 PM 4/6/2015
+
+v1.1.2
+
+- Minor CSS bug fixes
+
+
+==================
+
+
+10:35 AM 4/5/2015
+
+v1.1 + v1.1.1
+
+- Added new Home Carousel page template
+
+
+==================
+
+
+11:53 AM 2/5/2015
+
+v1.0.4
+
+- Updated documentation
+
+
+==================
+
+
+11:53 AM 2/5/2015
+
+v1.0.3
+
+- Minor fixes
+
+
+==================
+
+
+12:54 PM 2/1/2015
+
+v1.0.2
+
+- Implemented WordPress.org required fixes
+
+
+==================
+
+
+5:00 PM 12/29/2014
+
+v1.0.1
+
+- Customizer.php bug fix
+
+
+==================
+
+
+4:59 PM 12/28/2014
+
+v1.0 Released
