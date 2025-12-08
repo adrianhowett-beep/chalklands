@@ -48,7 +48,30 @@
 	// Add CSS class to <select> dropdowns
 	jQuery(document).ready(function() {
 		jQuery('select').addClass('form-control');
+
+		// Archive Widget - Load More functionality
+		jQuery('.widget_archive').each(function() {
+			var $widget = jQuery(this);
+			var $list = $widget.find('ul');
+			var $items = $list.find('> li');
+			var limit = 10;
+
+			// Only add button if there are more than 10 items
+			if ($items.length > limit) {
+				var hiddenCount = $items.length - limit;
+				var $loadMoreBtn = jQuery('<button class="archive-load-more">Show More (' + hiddenCount + ')</button>');
+
+				$list.after($loadMoreBtn);
+
+				$loadMoreBtn.on('click', function() {
+					$list.addClass('show-all');
+					jQuery(this).fadeOut(200, function() {
+						jQuery(this).remove();
+					});
+				});
+			}
+		});
 	});
-	
+
 	// Start Carousel
 	jQuery('.carousel').carousel()

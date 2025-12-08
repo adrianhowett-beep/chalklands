@@ -49,7 +49,7 @@ get_header(); ?>
 			<?php get_template_part( 'content', 'none' ); ?>
 
 		<?php endif; ?>
-	
+
 	</section><!-- /.compose-content -->
 
 <?php get_sidebar(); ?>

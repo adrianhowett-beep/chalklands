@@ -1638,13 +1638,14 @@ Sidebar - Chalklands Design (Accessibility Optimized)
 }
 
 /*--------------------------------------------------------------
-Footer - Chalklands Design
+Footer - Chalklands Design (Gradient matching header)
 --------------------------------------------------------------*/
 .compose-footer {
-  background: var(--chalklands-navy);
+  background: linear-gradient(135deg, var(--chalklands-navy) 0%, var(--chalklands-blue) 50%, var(--chalklands-sky) 100%) !important;
   color: var(--chalklands-white);
   font-size: 0.9375rem;
   padding: var(--space-3xl) 0;
+  margin-top: var(--space-2xl);
 }
 
 .compose-footer .container {
@@ -1934,6 +1935,35 @@ Widgets - Chalklands Design
   color: var(--chalklands-bollard);
   font-size: 0.6875rem;
   padding-left: var(--space-sm);
+}
+
+/* Archive Widget - Limit to 10 items with Load More */
+.widget_archive ul li:nth-child(n+11) {
+  display: none;
+}
+
+.widget_archive ul.show-all li {
+  display: list-item !important;
+}
+
+.archive-load-more {
+  display: inline-block;
+  background: var(--chalklands-blue);
+  color: var(--chalklands-white) !important;
+  padding: var(--space-xs) var(--space-md);
+  border-radius: var(--radius-button);
+  font-size: 0.875rem;
+  font-weight: 500;
+  cursor: pointer;
+  margin-top: var(--space-sm);
+  border: none;
+  transition: background-color 0.2s ease;
+}
+
+.archive-load-more:hover {
+  background: var(--chalklands-navy);
+  color: var(--chalklands-white) !important;
+  text-decoration: none;
 }
 
 /*--------------------------------------------------------------
